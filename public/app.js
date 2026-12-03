@@ -20,8 +20,8 @@ async function atualizarMensagens() {
       usuario.textContent = mensagem.usuario;
       const hora = document.createElement('time');
       hora.textContent = mensagem.data ? new Date(mensagem.data).toLocaleString('pt-BR') : '';
-      meta.append(usuario, hora); 
-            const conteudo = document.createElement('div');
+      meta.append(usuario, hora);
+      const conteudo = document.createElement('div');
       conteudo.className = 'texto';
       conteudo.textContent = mensagem.texto;
       li.append(meta, conteudo);
@@ -33,7 +33,6 @@ async function atualizarMensagens() {
     aviso.textContent = erro.message;
   }
 }
-
 formulario.addEventListener('submit', async evento => {
   evento.preventDefault();
   enviar.disabled = true;
@@ -52,4 +51,4 @@ formulario.addEventListener('submit', async evento => {
 });
 await atualizarMensagens();
 setInterval(atualizarMensagens, 3000);
- 
+// fim
